@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://800cehy3swpv"]
 
-[node name="GraphBar" type="Panel" unique_id=701418103]
-custom_minimum_size = Vector2(20, 0)
+[ext_resource type="Script" uid="uid://cwm3cyw22cvys" path="res://graph_record/graph_bar.gd" id="1_sllqt"]
+
+[node name="GraphBar" type="Panel" unique_id=701418103 node_paths=PackedStringArray("label")]
+custom_minimum_size = Vector2(150, 0)
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -9,3 +11,16 @@ offset_right = 100.0
 grow_vertical = 0
 size_flags_horizontal = 3
 size_flags_vertical = 3
+script = ExtResource("1_sllqt")
+label = NodePath("Label")
+
+[node name="Label" type="Label" parent="." unique_id=1727291273]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -8.0
+offset_bottom = 15.0
+grow_horizontal = 2
+text = "12:50"
+horizontal_alignment = 1

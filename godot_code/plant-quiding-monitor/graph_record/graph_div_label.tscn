@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bnrt1wk2ehp1u"]
+
+[ext_resource type="Script" uid="uid://net4cof2c3iw" path="res://graph_record/graph_div_label.gd" id="1_lc5ji"]
+
+[node name="GraphDivLabel" type="Control" unique_id=300731650 node_paths=PackedStringArray("label")]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_lc5ji")
+label = NodePath("Label")
+
+[node name="Label" type="Label" parent="." unique_id=529036450]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12:50"
+horizontal_alignment = 1
+vertical_alignment = 2
+clip_text = true

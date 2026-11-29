@@ -61,7 +61,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 40
-text = "http://192.168.4.1/get_latest_record"
+text = "http://10.24.222.16/get_latest_record"
 backspace_deletes_composite_character_enabled = true
 wrap_mode = 1
 autowrap_mode = 1
@@ -159,16 +159,6 @@ grow_vertical = 2
 custom_minimum_size = Vector2(0, 63)
 layout_mode = 2
 
-[node name="TextEdit" type="TextEdit" parent="HSplitContainer/TabContainer/BarGraphs/VBoxContainer" unique_id=542178599]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 40
-text = "http://10.24.222.16/get_latest_record"
-backspace_deletes_composite_character_enabled = true
-wrap_mode = 1
-autowrap_mode = 1
-scroll_smooth = true
-
 [node name="Label" type="Label" parent="HSplitContainer/TabContainer/BarGraphs/VBoxContainer" unique_id=1923523636]
 layout_mode = 2
 text = "Temperature: "
@@ -180,7 +170,7 @@ size_flags_vertical = 3
 [node name="TemperatureGraphRecord" parent="HSplitContainer/TabContainer/BarGraphs/VBoxContainer/THBoxContainer" unique_id=256770276 instance=ExtResource("2_0xm2m")]
 unique_name_in_owner = true
 layout_mode = 2
-max_y = 40
+max_y = 75
 
 [node name="Label2" type="Label" parent="HSplitContainer/TabContainer/BarGraphs/VBoxContainer" unique_id=131010447]
 layout_mode = 2
@@ -193,7 +183,7 @@ size_flags_vertical = 3
 [node name="HumidityGraphRecord" parent="HSplitContainer/TabContainer/BarGraphs/VBoxContainer/HHBoxContainer3" unique_id=1874235262 instance=ExtResource("2_0xm2m")]
 unique_name_in_owner = true
 layout_mode = 2
-max_y = 100
+max_y = 135
 
 [node name="Label3" type="Label" parent="HSplitContainer/TabContainer/BarGraphs/VBoxContainer" unique_id=1496736103]
 layout_mode = 2
@@ -206,7 +196,7 @@ size_flags_vertical = 3
 [node name="SoilHumidityGraphRecord" parent="HSplitContainer/TabContainer/BarGraphs/VBoxContainer/SHHBoxContainer3" unique_id=133395840 instance=ExtResource("2_0xm2m")]
 unique_name_in_owner = true
 layout_mode = 2
-max_y = 100
+max_y = 135
 
 [node name="Panel2" type="Panel" parent="HSplitContainer" unique_id=889500551]
 visible = false
