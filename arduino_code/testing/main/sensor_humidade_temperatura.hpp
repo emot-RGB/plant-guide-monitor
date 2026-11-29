@@ -1,6 +1,4 @@
 #pragma once
-
-#include <Adafruit_Sensor.h>
 #include <Arduino.h>
 #include <DHT.h>
 
