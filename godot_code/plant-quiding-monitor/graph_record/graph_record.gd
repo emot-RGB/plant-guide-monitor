@@ -10,6 +10,8 @@ var is_scrol_in_focus:= false
 @export var div_label_scene:PackedScene
 var last_change_index:int = 0
 
+
+
 var data:Dictionary[int,float] = {}:
 	set(d):
 		(func add_new_bar():
@@ -22,7 +24,7 @@ var data:Dictionary[int,float] = {}:
 			var new_bar_tween:= new_bar.create_tween()
 			new_bar_tween.set_trans(Tween.TRANS_CUBIC)
 			new_bar_tween.set_ease(Tween.EASE_OUT)
-			new_bar_tween.tween_property(new_bar,"custom_maximum_size",Vector2(new_bar.custom_maximum_size.x,maped_height),0.8)
+			new_bar_tween.tween_property(new_bar,"custom_maximum_size",Vector2(new_bar.custom_maximum_size.x,maped_height),1.5)
 			await new_bar.ready
 		).call()
 		
@@ -30,7 +32,7 @@ var data:Dictionary[int,float] = {}:
 			var div_hb_container:HBoxContainer = %horizontal_div
 			var new_div:div_label = div_label_scene.instantiate()
 			var time = Time.get_time_dict_from_system()
-			new_div.label.text = ("{0}:{1}").format([time["hour"],time["minute"]])
+			new_div.label.text = ("{0}:{1}:{2}").format([time["hour"],time["minute"],time["second"]])
 			div_hb_container.add_child(new_div)
 			
 		).call()
@@ -73,10 +75,13 @@ func _on_button_toggled(toggled_on: bool) -> void:
 	else :
 		scrol_cont.horizontal_scroll_mode = ScrollContainer.ScrollMode.SCROLL_MODE_SHOW_NEVER
 
+
+@export var v:int = 5
+
 var value_to_add:float = 0
 var up:bool =  true
 func _on_timer_timeout() -> void:
-	add_value(randfn(0,50))
+	#add_value(v)
 	#if up:
 		#value_to_add += 1
 		#add_value(value_to_add)
@@ -87,3 +92,4 @@ func _on_timer_timeout() -> void:
 		#add_value(value_to_add)
 		#if value_to_add < 0:
 			#up = !up
+	pass

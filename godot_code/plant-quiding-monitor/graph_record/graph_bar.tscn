@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cwm3cyw22cvys" path="res://graph_record/graph_bar.gd" id="1_sllqt"]
 
 [node name="GraphBar" type="Panel" unique_id=701418103 node_paths=PackedStringArray("label")]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(200, 0)
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0

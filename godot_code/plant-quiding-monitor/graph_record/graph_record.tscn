@@ -14,6 +14,9 @@ corner_detail = 20
 [sub_resource type="Theme" id="Theme_7yqe6"]
 Panel/styles/panel = SubResource("StyleBoxFlat_ocnln")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sfjvf"]
+bg_color = Color(0, 0, 0, 1)
+
 [node name="GraphRecord" type="Control" unique_id=256770276]
 layout_mode = 3
 anchors_preset = 15
@@ -59,28 +62,58 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="ScrollContainer2" type="ScrollContainer" parent="Panel/VBoxContainer" unique_id=307393814]
+[node name="Panel" type="Panel" parent="Panel/VBoxContainer" unique_id=1744167197]
+custom_minimum_size = Vector2(0, 50)
 custom_maximum_size = Vector2(-1, 50)
 layout_mode = 2
+size_flags_vertical = 10
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="Panel/VBoxContainer/Panel" unique_id=307393814]
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 3
 vertical_scroll_mode = 3
 script = ExtResource("3_v4v7j")
 
-[node name="horizontal_div" type="HBoxContainer" parent="Panel/VBoxContainer/ScrollContainer2" unique_id=1648555477]
+[node name="horizontal_div" type="HBoxContainer" parent="Panel/VBoxContainer/Panel/ScrollContainer2" unique_id=1648555477]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
+[node name="Panel" type="Panel" parent="Panel/VBoxContainer/Panel" unique_id=1702269688]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sfjvf")
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/Panel/Panel" unique_id=1032013864]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 1.0
+grow_vertical = 2
+text = "Time:"
+
 [node name="Timer" type="Timer" parent="." unique_id=1184563752]
 autostart = true
 
 [node name="Button" type="Button" parent="." unique_id=629448239]
-layout_mode = 0
-offset_left = 576.0
-offset_right = 648.0
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -72.0
 offset_bottom = 64.0
+grow_horizontal = 0
 toggle_mode = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
