@@ -88,8 +88,8 @@ private:
   // Function to handle the update of RGB values - http://192.168.4.1/switchwifi?ssid=*&password=*
   void switch_wifi() {
 
-    char new_ssid[64] = {};
-    char new_password[64] = {};
+    char new_ssid[21] = {};
+    char new_password[21] = {};
     if (server.hasArg("ssid") && server.hasArg("password")) {
       Serial.printf("started new connection atempt\n");
 
@@ -100,18 +100,9 @@ private:
 
       wifi.change_wifi(new_ssid, new_password);
 
-      unsigned long start_time = millis();
-      while (wifi.local_wifi_connected == false && millis() - start_time < 20000) {
-        wifi.update();
-      }
-
-
       Serial.printf("finished new connection atempt\n");
       server.send(200, "text/plain", wifi.local_ip.toString());
-      return;
     }
-    Serial.printf("finished new connection atempt\n");
-    server.send(404, "text/plain", "nothing was done");
   }
 
   void send_local_ip() {

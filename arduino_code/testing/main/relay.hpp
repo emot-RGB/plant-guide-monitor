@@ -14,7 +14,7 @@ public:
 
   void begin() {
     pinMode(PUMP_PIN, OUTPUT);
-    digitalWrite(PUMP_PIN, LOW); // Garante que arranca desligada por segurança
+    digitalWrite(PUMP_PIN, LOW);  // Garante que arranca desligada por segurança
     is_on = false;
   }
 
@@ -28,7 +28,7 @@ public:
   }
 
   void ligar() {
-    digitalWrite(PUMP_PIN, HIGH); // Altera para LOW se o teu relé for Active-LOW
+    digitalWrite(PUMP_PIN, HIGH);  // Altera para LOW se o teu relé for Active-LOW
     is_on = true;
   }
 

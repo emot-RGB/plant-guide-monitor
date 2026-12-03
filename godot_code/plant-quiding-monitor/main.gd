@@ -3,7 +3,7 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 
-@onready var url_label:TextEdit = %TextEdit
+
 
 
 

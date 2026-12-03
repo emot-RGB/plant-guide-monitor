@@ -49,13 +49,16 @@ public:
     local_ssid = new_ssid;
     local_password = new_password;
     WiFi.disconnect(true, true);
+    
     local_wifi_connected = false;
+
     WiFi.mode(WIFI_MODE_APSTA);
-    WiFi.begin(local_ssid,local_password);
+    WiFi.begin(local_ssid, local_password);
     Serial.println("\n\nesp32 host network");
     // Print the IP address of the server
     Serial.print("IP Address: ");
     Serial.println(WiFi.softAPIP());  //IP Address: 192.168.4.1
+    local_ip = WiFi.localIP();
   }
 
 
