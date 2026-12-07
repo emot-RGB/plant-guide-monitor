@@ -2,7 +2,7 @@
 
 #include <Arduino.h>
 
-#define PUMP_PIN 10  // Pino digital do ESP32 ligado ao 'IN' do relé da bomba
+#define PUMP_PIN 3  // Pino digital do ESP32 ligado ao 'IN' do relé da bomba
 
 class Pump {
 public:
