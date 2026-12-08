@@ -1,3 +1,4 @@
+#include <sys/_stdint.h>
 #pragma once
 #include <Arduino.h>
 #include <DHT.h>
@@ -10,8 +11,8 @@ DHT dht(DHTPIN, DHTTYPE);
 class HTSensor {
 
 public:
-  float humidity;
-  float temperature;
+  int8_t humidity;
+  uint8_t temperature;
 
   HTSensor() {
     humidity = 0;
@@ -23,9 +24,9 @@ public:
   void update() {
 
     // Read temperature or humidity takes about 250 milliseconds
-    float h = dht.readHumidity();
+    uint8_t h = dht.readHumidity();
     // Read temperature as Celsius (the default)
-    float t = dht.readTemperature();
+    int8_t t = dht.readTemperature();
 
     static unsigned long error_cooldown;
     if (isnan(h) || isnan(t)) {

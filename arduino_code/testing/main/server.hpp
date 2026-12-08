@@ -7,6 +7,7 @@
 #include "wifi_config.hpp"
 #include "sensor_humidade_temperatura.hpp"
 #include "sensor_humidade_solo.hpp"
+#include "relay.hpp"
 #include <Arduino.h>
 #include <WebServer.h>
 WebServer server(80);
@@ -40,7 +41,6 @@ class SystemControlServer {
 public:
   HTSensor htsensor;
   SHSensor shsensor;
-  float soil_humidity;
 
   SystemControlServer() {}
 

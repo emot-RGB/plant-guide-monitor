@@ -1,3 +1,4 @@
+#include <sys/_stdint.h>
 #pragma once
 
 #include <Arduino.h>
@@ -18,11 +19,11 @@ public:
     is_on = false;
   }
 
-  void update(float soil_humidity) {
+  void update(uint8_t soil_humidity) {
     // Lógica automática de rega baseada na humidade do solo (< 30% liga, > 75% desliga, etc.)
-    if (soil_humidity < 30.0) {
+    if (soil_humidity < 30) {
       ligar();
-    } else if (soil_humidity >= 70.0) {
+    } else if (soil_humidity >= 70) {
       desligar();
     }
   }

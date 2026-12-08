@@ -1,3 +1,4 @@
+#include <sys/_stdint.h>
 //#include "esp32-hal-adc.h"
 //#include "esp32-hal-gpio.h"
 #pragma once
@@ -9,7 +10,7 @@
 class SHSensor {
 
 public:
-  float soil_humidity;
+  uint8_t soil_humidity;
 
   SHSensor() {
     soil_humidity = 0;
