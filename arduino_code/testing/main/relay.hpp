@@ -8,9 +8,11 @@
 class Pump {
 public:
   bool is_on;
+  bool hand_is_on;
 
   Pump() {
     is_on = false;
+    hand_is_on = false;
   }
 
   void begin() {
@@ -21,21 +23,30 @@ public:
 
   void update(uint8_t soil_humidity) {
     // Lógica automática de rega baseada na humidade do solo (< 30% liga, > 75% desliga, etc.)
+<<<<<<< HEAD
     if (soil_humidity < 30) {
       ligar();
     } else if (soil_humidity >= 70) {
       desligar();
+=======
+    if (hand_is_on = false) {
+      if (soil_humidity < 30.0) {
+        ligar();
+      } else if (soil_humidity >= 70.0) {
+        desligar();
+      }
+>>>>>>> smaller-scope
     }
   }
 
   void ligar() {
     digitalWrite(PUMP_PIN, HIGH);  // Altera para LOW se o teu relé for Active-LOW
-    is_on = true;
+    hand_is_on = true;
   }
 
   void desligar() {
     digitalWrite(PUMP_PIN, LOW);  // Altera para HIGH se o teu relé for Active-LOW
-    is_on = false;
+    hand_is_on = false;
   }
 
   void println() {

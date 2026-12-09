@@ -11,7 +11,7 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 
-
+var temp_ssid:String
 
 
 var turn_off_comment:= func ():
@@ -25,13 +25,16 @@ var turn_off_comment:= func ():
 func _on_wifi_config_http_request_request_completed(result: int, response_code: int, headers: PackedStringArray, body: PackedByteArray) -> void:
 	if result == HTTPRequest.RESULT_SUCCESS:
 		var ip = body.get_string_from_utf8()
+		var txt = ip.split("\n")[1]
+		if txt.is_empty() == false:
+			%LocalState.text = txt
+		ip = ip.split("\n")[0]
 		print(ip)
 		if "0.0.0.0" == ip or ip.contains(".") == false:
-			
+			GlobalData.localIP = ip
 			get_tree().create_timer(0.5).timeout.connect(func ():
 				wifi_config_http_request.request(request_local_ip)
 			)
-			
 			%WifiNotConnectLabel.visible = true
 			%WifiConnectedLabel.visible = false
 		else:
@@ -39,7 +42,7 @@ func _on_wifi_config_http_request_request_completed(result: int, response_code: 
 			%WifiNotConnectLabel.visible = false
 			%WifiConnectedLabel.visible = true
 			turn_off_comment.call()
-		
+
 
 
 
@@ -49,6 +52,7 @@ func _on_wifi_submit_button_pressed() -> void:
 		%WifiConnectedLabel.visible = false
 		request_change_wifi = "http://192.168.4.1/switchwifi?ssid="+ssid_edit.text
 		
+		temp_ssid = ssid_edit.text
 		if pass_word_edit.text.is_empty() == false:
 			request_change_wifi += "&password="+pass_word_edit.text
 		

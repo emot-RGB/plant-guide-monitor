@@ -1,3 +1,4 @@
+#include "WString.h"
 #include "server.hpp"
 #include "IPAddress.h"
 #pragma once
@@ -17,8 +18,8 @@ const char* password = "12345678";
 
 class WifiConfig {
 public:
-  const char* local_ssid;
-  const char* local_password;
+  String local_ssid;
+  String local_password;
   IPAddress local_ip;
 
   bool local_wifi_connected;
