@@ -1,12 +1,12 @@
 #include "WString.h"
 #include "HardwareSerial.h"
 #include "esp32-hal.h"
+#include <sys/_types.h>
 #pragma once
 
 #include "wifi_config.hpp"
 #include "sensor_humidade_temperatura.hpp"
 #include "sensor_humidade_solo.hpp"
-#include "relay.hpp"
 #include <Arduino.h>
 #include <WebServer.h>
 WebServer server(80);
@@ -40,7 +40,6 @@ class SystemControlServer {
 public:
   HTSensor htsensor;
   SHSensor shsensor;
-  Pump bomba;
   float soil_humidity;
 
   SystemControlServer() {}
@@ -49,7 +48,6 @@ public:
     wifi.begin();
     htsensor.begin();
     shsensor.begin();
-    bomba.begin();
 
     server.on("/get_latest_record", [this]() {
       this->send_latest_record();
@@ -63,10 +61,6 @@ public:
       this->send_local_ip();
     });
 
-     server.on("/switchpumpstate", [this]() {
-      this->switch_pump_state();
-    });
-
     // Start the webserver
     server.begin();
     Serial.println("HTTP server started");
@@ -77,7 +71,6 @@ public:
     server.handleClient();
     htsensor.update();
     shsensor.update();
-    //bomba.update(shsensor.soil_humidity);
   }
 
 private:
@@ -108,26 +101,11 @@ private:
       wifi.change_wifi(new_ssid, new_password);
 
       Serial.printf("finished new connection atempt\n");
-      server.send(200, "text/plain", wifi.local_ip.toString()+String("\n")+String(wifi.local_ssid));
+      server.send(200, "text/plain", wifi.local_ip.toString());
     }
   }
 
   void send_local_ip() {
-    server.send(200, "text/plain", wifi.local_ip.toString()+String("\n")+String(wifi.local_ssid));
+    server.send(200, "text/plain", wifi.local_ip.toString());
   }
-
-  // Function to handle the update of RGB values - http://192.168.4.1/switchpumpstate?state=(1   /0    )
-  //----------------------------------------------------------------------------------------(true/false)
-  void switch_pump_state() {
-    int new_state = NULL;
-    if (server.hasArg("state")) {
-      new_state = server.arg("state").toInt();
-
-      (new_state==1)?bomba.ligar():bomba.desligar();
-      
-      Serial.printf("Pump state updated\n");
-      server.send(200, "text/plain", String(bomba.is_on));
-    }
-  }
-
 };

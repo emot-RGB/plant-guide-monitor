@@ -53,38 +53,6 @@ modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(0, 63)
 layout_mode = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="AspectRatioContainer/HBoxContainer/VBoxContainer" unique_id=1899624280]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="AspectRatioContainer/HBoxContainer/VBoxContainer/PanelContainer" unique_id=26293532]
-layout_mode = 2
-
-[node name="PanelContainer2" type="PanelContainer" parent="AspectRatioContainer/HBoxContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=1592805620]
-custom_minimum_size = Vector2(40, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="HostState" type="Label" parent="AspectRatioContainer/HBoxContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=562145950]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 10
-text = "ESP_Server"
-
-[node name="PanelContainer" type="PanelContainer" parent="AspectRatioContainer/HBoxContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=70092061]
-custom_minimum_size = Vector2(40, 0)
-layout_mode = 2
-
-[node name="LocalState" type="Label" parent="AspectRatioContainer/HBoxContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=1154656040]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 2
-text = "Local SSid"
-
-[node name="PanelContainer3" type="PanelContainer" parent="AspectRatioContainer/HBoxContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=2110720546]
-custom_minimum_size = Vector2(40, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-
 [node name="HSplitContainer" type="VSplitContainer" parent="AspectRatioContainer/HBoxContainer/VBoxContainer" unique_id=1086072071]
 clip_contents = true
 layout_mode = 2
@@ -94,7 +62,6 @@ dragger_visibility = 2
 drag_area_highlight_in_editor = true
 
 [node name="TabContainer" type="TabContainer" parent="AspectRatioContainer/HBoxContainer/VBoxContainer/HSplitContainer" unique_id=630417247]
-unique_name_in_owner = true
 clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -343,41 +310,6 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Confirm"
 
-[node name="ControlBomba" type="PanelContainer" parent="AspectRatioContainer/HBoxContainer/VBoxContainer/HSplitContainer/TabContainer/Config/HBoxContainer/PanelContainer3/ConfigContainer" unique_id=2125316276]
-self_modulate = Color(1, 1, 1, 0)
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxEmpty_lquwl")
-
-[node name="ContolBombaContainer" type="VBoxContainer" parent="AspectRatioContainer/HBoxContainer/VBoxContainer/HSplitContainer/TabContainer/Config/HBoxContainer/PanelContainer3/ConfigContainer/ControlBomba" unique_id=61968228]
-self_modulate = Color(1, 1, 1, 0)
-layout_mode = 2
-script = ExtResource("5_7mycd")
-
-[node name="Label" type="Label" parent="AspectRatioContainer/HBoxContainer/VBoxContainer/HSplitContainer/TabContainer/Config/HBoxContainer/PanelContainer3/ConfigContainer/ControlBomba/ContolBombaContainer" unique_id=2003195513]
-layout_mode = 2
-text = "toggle water pump"
-horizontal_alignment = 1
-
-[node name="BombaState" type="HBoxContainer" parent="AspectRatioContainer/HBoxContainer/VBoxContainer/HSplitContainer/TabContainer/Config/HBoxContainer/PanelContainer3/ConfigContainer/ControlBomba/ContolBombaContainer" unique_id=1098480766]
-layout_mode = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="AspectRatioContainer/HBoxContainer/VBoxContainer/HSplitContainer/TabContainer/Config/HBoxContainer/PanelContainer3/ConfigContainer/ControlBomba/ContolBombaContainer/BombaState" unique_id=2042788654]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Button" type="Button" parent="AspectRatioContainer/HBoxContainer/VBoxContainer/HSplitContainer/TabContainer/Config/HBoxContainer/PanelContainer3/ConfigContainer/ControlBomba/ContolBombaContainer/BombaState" unique_id=9884667]
-custom_minimum_size = Vector2(150, 150)
-custom_maximum_size = Vector2(150, 150)
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 6
-toggle_mode = true
-
-[node name="PanelContainer2" type="PanelContainer" parent="AspectRatioContainer/HBoxContainer/VBoxContainer/HSplitContainer/TabContainer/Config/HBoxContainer/PanelContainer3/ConfigContainer/ControlBomba/ContolBombaContainer/BombaState" unique_id=995523098]
-layout_mode = 2
-size_flags_horizontal = 3
-
 [node name="PanelContainer2" type="PanelContainer" parent="AspectRatioContainer/HBoxContainer/VBoxContainer/HSplitContainer/TabContainer/Config/HBoxContainer" unique_id=1176151056]
 modulate = Color(1, 1, 1, 0)
 self_modulate = Color(1, 1, 1, 0)
@@ -429,15 +361,5 @@ unique_name_in_owner = true
 use_threads = true
 timeout = 1.0
 
-[node name="BombaHTTPRequest" type="HTTPRequest" parent="." unique_id=940455629]
-unique_name_in_owner = true
-
-[node name="Timer" type="Timer" parent="." unique_id=1629689443]
-wait_time = 2.0
-autostart = true
-
 [connection signal="pressed" from="AspectRatioContainer/HBoxContainer/VBoxContainer/HSplitContainer/TabContainer/Config/HBoxContainer/PanelContainer3/ConfigContainer/LocalWifiCred/LocalWifiContainer/WifiSubmitButton" to="AspectRatioContainer/HBoxContainer/VBoxContainer/HSplitContainer/TabContainer/Config/HBoxContainer/PanelContainer3/ConfigContainer/LocalWifiCred/LocalWifiContainer" method="_on_wifi_submit_button_pressed"]
-[connection signal="toggled" from="AspectRatioContainer/HBoxContainer/VBoxContainer/HSplitContainer/TabContainer/Config/HBoxContainer/PanelContainer3/ConfigContainer/ControlBomba/ContolBombaContainer/BombaState/Button" to="." method="_on_button_toggled"]
 [connection signal="request_completed" from="WifiConfigHTTPRequest" to="AspectRatioContainer/HBoxContainer/VBoxContainer/HSplitContainer/TabContainer/Config/HBoxContainer/PanelContainer3/ConfigContainer/LocalWifiCred/LocalWifiContainer" method="_on_wifi_config_http_request_request_completed"]
-[connection signal="request_completed" from="BombaHTTPRequest" to="." method="_on_bomba_http_request_request_completed"]
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

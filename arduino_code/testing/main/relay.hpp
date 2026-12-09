@@ -2,16 +2,14 @@
 
 #include <Arduino.h>
 
-#define PUMP_PIN 3  // Pino digital do ESP32 ligado ao 'IN' do relé da bomba
+#define PUMP_PIN 10  // Pino digital do ESP32 ligado ao 'IN' do relé da bomba
 
 class Pump {
 public:
   bool is_on;
-  bool hand_is_on;
 
   Pump() {
     is_on = false;
-    hand_is_on = false;
   }
 
   void begin() {
@@ -22,23 +20,21 @@ public:
 
   void update(float soil_humidity) {
     // Lógica automática de rega baseada na humidade do solo (< 30% liga, > 75% desliga, etc.)
-    if (hand_is_on = false) {
-      if (soil_humidity < 30.0) {
-        ligar();
-      } else if (soil_humidity >= 70.0) {
-        desligar();
-      }
+    if (soil_humidity < 30.0) {
+      ligar();
+    } else if (soil_humidity >= 70.0) {
+      desligar();
     }
   }
 
   void ligar() {
     digitalWrite(PUMP_PIN, HIGH);  // Altera para LOW se o teu relé for Active-LOW
-    hand_is_on = true;
+    is_on = true;
   }
 
   void desligar() {
     digitalWrite(PUMP_PIN, LOW);  // Altera para HIGH se o teu relé for Active-LOW
-    hand_is_on = false;
+    is_on = false;
   }
 
   void println() {
